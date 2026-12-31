@@ -1,0 +1,28 @@
+# Secretos y entorno (NUNCA subir claves reales ni keystores .jks)
+.env
+*.env.local
+*.jks
+*.keystore
+google-services.json
+service-account*.json
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+generated_quotes/
+
+# Android / Gradle
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+*.apk
+*.aab
+
+# Node / Next.js Admin Panel
+admin-web/node_modules/
+admin-web/.next/
+admin-web/out/

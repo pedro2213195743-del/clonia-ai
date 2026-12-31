@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CLONIA AI</string>
+    <string name="slogan_primary">Una versión de ti que nunca duerme</string>
+    <string name="slogan_secondary">Tu inteligencia. Tu esencia. Tu asistente digital</string>
+    <string name="welcome_question">¿Qué harías si pudieras estar en dos lugares al mismo tiempo?</string>
+    <string name="welcome_subtitle">Conoce a tu nueva inteligencia digital</string>
+    <string name="btn_create_clone">Crear mi clon</string>
+    <string name="btn_sign_in">Iniciar sesión</string>
+    <string name="btn_explore_demo">Explorar demostración</string>
+    <string name="btn_emergency_stop">DETENER CLONIA</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_conversations">Conversaciones</string>
+    <string name="nav_clonia">Clonia</string>
+    <string name="nav_automations">Automatizaciones</string>
+    <string name="nav_stats">Estadísticas</string>
+</resources>

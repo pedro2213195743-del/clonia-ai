@@ -1,0 +1,20 @@
+{
+  "name": "CLONIA AI — Asistente y Clon Digital",
+  "short_name": "CLONIA AI",
+  "description": "Una versión de ti que nunca duerme. Tu inteligencia. Tu esencia. Tu asistente digital.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05070D",
+  "theme_color": "#05070D",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./icons/clonia_logo_dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

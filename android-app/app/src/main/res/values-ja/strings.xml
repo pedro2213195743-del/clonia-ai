@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CLONIA AI</string>
+    <string name="slogan_primary">眠らないもう一人のあなた</string>
+    <string name="btn_create_clone">デジタルクローンを作成</string>
+    <string name="btn_emergency_stop">CLONIA 緊急停止</string>
+</resources>

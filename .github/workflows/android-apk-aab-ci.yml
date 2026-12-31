@@ -1,0 +1,75 @@
+name: CLONIA AI — Compilar APK Android y Publicar Release en GitHub
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk-and-release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Configurar Android SDK oficial
+        uses: android-actions/setup-android@v3
+
+      - name: Configurar Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Ejecutar pruebas unitarias de dominio (BigDecimal, CHOFÍ y WhatsApp 24h)
+        run: gradle testDebugUnitTest
+
+      - name: Compilar APK instalable en Android (Debug firmado para instalación directa)
+        run: |
+          gradle assembleDebug
+          mkdir -p ../dist-android
+          cp app/build/outputs/apk/debug/*.apk ../dist-android/CLONIA-AI-v1.0.0-Android-Instalable.apk
+
+      - name: Compilar Android App Bundle (AAB) para Google Play Console
+        run: |
+          gradle bundleRelease
+          cp app/build/outputs/bundle/release/*.aab ../dist-android/CLONIA-AI-v1.0.0-GooglePlay.aab
+
+      - name: Subir APK instalable como Artefacto de GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLONIA-AI-v1.0.0-APK-Instalable
+          path: dist-android/CLONIA-AI-v1.0.0-Android-Instalable.apk
+
+      - name: Subir AAB de Google Play como Artefacto de GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLONIA-AI-v1.0.0-GooglePlay-AAB
+          path: dist-android/CLONIA-AI-v1.0.0-GooglePlay.aab
+
+      - name: Publicar APK descargable directamente en GitHub Releases
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-latest
+          name: "CLONIA AI v1.0.0 — APK Android Instalable y AAB"
+          body: |
+            Descarga directa de **CLONIA AI v1.0.0** compilado automáticamente por GitHub Actions:
+            - `CLONIA-AI-v1.0.0-Android-Instalable.apk`: Listo para instalar y probar directamente en teléfonos Android 10+ (incluyendo Samsung Galaxy S26 Ultra).
+            - `CLONIA-AI-v1.0.0-GooglePlay.aab`: Paquete Android App Bundle para Google Play Console.
+          files: |
+            dist-android/CLONIA-AI-v1.0.0-Android-Instalable.apk
+            dist-android/CLONIA-AI-v1.0.0-GooglePlay.aab

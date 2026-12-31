@@ -1,0 +1,3 @@
+-keep class com.clonia.ai.data.remote.** { *; }
+-keep class com.clonia.ai.domain.model.** { *; }
+-dontwarn javax.annotation.**

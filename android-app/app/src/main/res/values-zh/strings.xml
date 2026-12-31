@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CLONIA AI</string>
+    <string name="slogan_primary">永不休眠的另一个你</string>
+    <string name="btn_create_clone">创建我的数字分身</string>
+    <string name="btn_emergency_stop">紧急停止 CLONIA</string>
+</resources>

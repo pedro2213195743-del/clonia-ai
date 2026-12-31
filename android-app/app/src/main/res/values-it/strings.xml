@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CLONIA AI</string>
+    <string name="slogan_primary">Una versione di te che non dorme mai</string>
+    <string name="btn_create_clone">Crea il mio clone</string>
+    <string name="btn_emergency_stop">FERMA CLONIA</string>
+</resources>

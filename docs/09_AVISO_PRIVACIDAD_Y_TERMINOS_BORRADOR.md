@@ -1,0 +1,13 @@
+# BORRADOR PRELIMINAR — AVISO DE PRIVACIDAD INTEGRAL (MÉXICO - LFPDPPP) Y TÉRMINOS DE USO
+
+> **NOTA IMPORTANTE:** *Este documento constituye un borrador técnico preliminar preparado para estructurar los flujos de consentimiento de CLONIA AI conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) en México. Debe ser revisado, completado con la razón social y domicilio fiscal definitivos y validado por un abogado especializado antes de su lanzamiento comercial.*
+
+## I. Aviso de Privacidad Integral (Borrador)
+1. **Identidad y Domicilio del Responsable:** `[RAZÓN SOCIAL O NOMBRE DEL TITULAR COMERCIAL DE CLONIA AI]`, con domicilio para oír y recibir notificaciones en `[DOMICILIO FISCAL COMPLETO EN PUEBLA / MÉXICO]` y correo de privacidad `[privacidad@clonia.ai]`.
+2. **Datos Personales Recabados:** Datos de identificación y contacto (nombre, correo electrónico, teléfono), datos comerciales y catálogos cargados voluntariamente por el usuario, muestras de estilo comunicativo y, únicamente cuando el titular otorgue **consentimiento expreso y verificable**, muestras de voz para síntesis vocal personalizada. CLONIA AI no solicita datos patrimoniales sensibles fuera de pasarelas de pago certificadas (Google Play Billing / procesadores PCI-DSS).
+3. **Finalidades Primarias:** Crear y operar los asistentes digitales configurados por el titular; procesar consultas mediante proveedores de inteligencia artificial bajo contratos de confidencialidad (sin entrenar modelos públicos con datos privados del usuario); generar cotizaciones, recordatorios y reportes solicitados.
+4. **Derechos ARCO, Portabilidad y Eliminación:** El titular puede exportar su información personal en formato estructurado (`GET /api/v1/privacy/export`), editar o borrar memorias individuales, eliminar su modelo de voz o eliminar permanentemente su cuenta (`DELETE /api/v1/privacy/delete-account`) directamente desde la aplicación, además de ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición mediante solicitud a `[privacidad@clonia.ai]`.
+
+## II. Reglas Éticas y Términos Críticos del Servicio (Borrador)
+1. **Transparencia de Voz Sintética y Prohibición de Suplantación:** Queda estrictamente prohibido clonar voces de terceras personas sin su consentimiento expreso y verificable, así como utilizar voces sintéticas para superar controles biométricos, autorizaciones bancarias o engañar sobre la identidad humana. Todo mensaje vocal emitido por un clon incluye aviso de naturaleza sintética.
+2. **Supervisión Humana y Límites Comerciales:** El titular define los niveles de autonomía y límites de descuento/precio de sus asistentes y conserva en todo momento el interruptor de suspensión inmediata (`DETENER CLONIA`).

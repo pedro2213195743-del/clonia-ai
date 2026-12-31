@@ -1,0 +1,24 @@
+name: CLONIA AI — QA Automatizado Backend FastAPI
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  qa-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias verificadas
+        run: pip install -r requirements.txt
+      - name: Ejecutar suite de 12 pruebas QA y seguridad defensiva
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py" -v
